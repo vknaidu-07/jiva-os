@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "KWin/WindowSwitcher",
+    "KPlugin": {
+        "Id": "local.jiva.switcher",
+        "Name": "Jiva Recent Windows",
+        "Description": "A centered row of live window previews",
+        "Icon": "preferences-system-windows-switcher-thumbnail-grid",
+        "Version": "0.3.0"
+    },
+    "X-Plasma-API": "declarativeappletscript"
+}

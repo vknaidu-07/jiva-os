@@ -1,0 +1,25 @@
+---
+componentName: jiva
+windowExpanding: fullscreen
+
+strings:
+    productName: Jiva
+    shortProductName: Jiva
+    version: '0.20'
+    shortVersion: '0.20'
+    versionedName: Jiva 0.20
+    shortVersionedName: Jiva 0.20
+    bootloaderEntryName: Jiva
+
+images:
+    productLogo: logo.png
+    productIcon: icon.png
+
+slideshow: show.qml
+slideshowAPI: 1
+
+style:
+    SidebarBackground: '#19191B'
+    SidebarText: '#CDCCCD'
+    SidebarTextCurrent: '#F04E59'
+    SidebarBackgroundCurrent: '#252527'

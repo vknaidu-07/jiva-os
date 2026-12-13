@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "local.jiva.dock",
+        "Name": "Jiva Apps",
+        "Description": "Open the Jiva launcher from the dock",
+        "Icon": "start-here-kde-symbolic",
+        "Version": "0.3.0",
+        "Category": "Application Launchers"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

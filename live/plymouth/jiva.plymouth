@@ -1,0 +1,63 @@
+[Plymouth Theme]
+Name=Jiva
+Description=The Jiva particle field during Linux startup
+ModuleName=two-step
+
+[two-step]
+Font=Ubuntu 12
+TitleFont=Ubuntu 24
+ImageDir=/usr/share/plymouth/themes/jiva
+DialogHorizontalAlignment=.5
+DialogVerticalAlignment=.78
+TitleHorizontalAlignment=.5
+TitleVerticalAlignment=.23
+HorizontalAlignment=.5
+VerticalAlignment=.46
+Transition=none
+TransitionDuration=0.0
+BackgroundStartColor=0x09090b
+BackgroundEndColor=0x09090b
+ProgressBarBackgroundColor=0x343438
+ProgressBarForegroundColor=0xf33542
+DialogClearsFirmwareBackground=false
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+UseFirmwareBackground=false
+
+[shutdown]
+UseEndAnimation=false
+UseFirmwareBackground=false
+
+[reboot]
+UseEndAnimation=false
+UseFirmwareBackground=false
+
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Installing Updates...
+SubTitle=Do not turn off your computer
+
+[system-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Upgrading System...
+SubTitle=Do not turn off your computer
+
+[firmware-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Upgrading Firmware...
+SubTitle=Do not turn off your computer
+
+[system-reset]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Resetting System...
+SubTitle=Do not turn off your computer

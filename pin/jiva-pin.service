@@ -1,0 +1,16 @@
+[Unit]
+Description=Jiva device PIN authentication broker
+Requires=jiva-pin.socket
+After=jiva-pin.socket
+
+[Service]
+ExecStart=/usr/bin/python3 -B /usr/lib/jiva/pin/jiva_pin_broker.py
+Environment=TSS2_LOG=all+NONE
+StateDirectory=jiva-pin
+StateDirectoryMode=0700
+UMask=0077
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_UNIX

@@ -1,0 +1,37 @@
+#!/bin/sh
+
+set -e
+root=${rootmnt:-/root}
+[ -d "$root/usr/share/plasma" ]
+cp -a /jiva-live-layer/. "$root/"
+
+if [ -f "$root/etc/sddm.conf" ]; then
+    sed -i 's/^Session=kubuntu-live-environment[.]desktop$/Session=plasma.desktop/' "$root/etc/sddm.conf"
+fi
+
+# Plasma reads the look-and-feel defaults ahead of the system palette on first login.
+appearance="$root/usr/share/plasma/look-and-feel/org.kubuntu.desktop/contents/defaults"
+if [ -f "$appearance" ]; then
+    sed -i 's/^ColorScheme=BreezeLight$/ColorScheme=Jiva/' "$appearance"
+fi
+
+# Keep the installer behind its dedicated boot entry and launch action.
+for name in calamares-launch-oem.desktop calamares.desktop kubuntu-calamares.desktop; do
+    launcher="$root/usr/share/applications/$name"
+    if [ -f "$launcher" ]; then
+        printf '%s\n' '[Desktop Entry]' 'Hidden=true' > "$launcher"
+    fi
+done
+rm -f "$root/home/kubuntu/Desktop/kubuntu-calamares.desktop"
+
+case " $(cat /proc/cmdline) " in
+    *" jiva.install "*)
+        jiva_installer="$root/usr/lib/jiva"
+        cp "$jiva_installer/calamares-settings.conf" "$root/etc/calamares/settings.conf"
+        cp "$jiva_installer/calamares-jiva.conf" "$root/etc/calamares/modules/shellprocess_jiva_profile.conf"
+        cp -a "$jiva_installer/branding" "$root/etc/calamares/branding/jiva"
+        cp "$jiva_installer/install-jiva.desktop" "$root/usr/share/applications/local.jiva.install.desktop"
+        ;;
+esac
+
+printf '%s\n' 'Jiva Live profile loaded.'

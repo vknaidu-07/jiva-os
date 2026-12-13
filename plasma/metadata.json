@@ -1,0 +1,13 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Id": "local.jiva.desktop",
+        "Name": "Jiva Desktop",
+        "Description": "A living particle wallpaper and a personal overview for touch and mouse",
+        "Icon": "preferences-desktop",
+        "Version": "0.20.0",
+        "Category": "Containments"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-ContainmentType": "Desktop"
+}

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 /usr/share/plasma/plasmoids/local.jiva.desktop/contents/code/lock_lyrics.py "$@"

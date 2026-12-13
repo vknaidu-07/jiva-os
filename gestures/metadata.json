@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "local.jiva.gestures",
+        "Name": "Jiva Touchpad Gestures",
+        "Description": "Swipe up with three fingers to see open windows and workspaces",
+        "Icon": "input-touchpad",
+        "Version": "0.3.0",
+        "EnabledByDefault": false
+    },
+    "X-Plasma-API": "declarativescript"
+}

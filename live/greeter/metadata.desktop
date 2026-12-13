@@ -1,0 +1,8 @@
+[SddmGreeterTheme]
+Name=Jiva
+Type=sddm-theme
+MainScript=Main.qml
+ConfigFile=theme.conf
+Theme-Id=jiva
+Theme-API=2.0
+QtVersion=6

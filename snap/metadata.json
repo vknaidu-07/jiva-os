@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "local.jiva.snap",
+        "Name": "Jiva Snap Layouts",
+        "Description": "Show layout choices while dragging a window by its title bar",
+        "Version": "0.6.0",
+        "EnabledByDefault": false
+    },
+    "X-Plasma-API": "declarativescript"
+}

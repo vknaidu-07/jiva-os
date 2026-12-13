@@ -1,0 +1,11 @@
+{
+    "KPackageStructure": "Plasma/Shell",
+    "KPlugin": {
+        "Id": "local.jiva.shell",
+        "Name": "Jiva Shell",
+        "Description": "Jiva’s native lock screen",
+        "Version": "0.4.0",
+        "Icon": "system-lock-screen"
+    },
+    "X-Plasma-APIVersion": "2"
+}

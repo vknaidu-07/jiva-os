@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+    <kcfgfile name=""/>
+    <group name="General">
+        <entry name="panelTimeout" type="Int"><default>15</default></entry>
+        <entry name="keepPanelsVisible" type="Bool"><default>false</default></entry>
+        <entry name="reducedMotion" type="Bool"><default>false</default></entry>
+        <entry name="audioVisualizer" type="Bool"><default>true</default></entry>
+        <entry name="particleIntensity" type="Int"><default>85</default></entry>
+        <entry name="panelLayout" type="String"><default>{}</default></entry>
+        <entry name="workspaceLayouts" type="String"><default>{}</default></entry>
+        <entry name="taskData" type="String"><default>[]</default></entry>
+        <entry name="projectData" type="String"><default>[]</default></entry>
+        <entry name="weatherLocation" type="String"><default>{}</default></entry>
+        <entry name="financeSymbols" type="String"><default>[]</default></entry>
+        <entry name="alertSources" type="String"><default>[]</default></entry>
+        <entry name="alertSound" type="Bool"><default>true</default></entry>
+        <entry name="launcherCategories" type="String"><default></default></entry>
+        <entry name="launcherAssignments" type="String"><default>{}</default></entry>
+    </group>
+</kcfg>

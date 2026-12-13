@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Jiva
+Comment=Install Jiva Linux and review the target disk before applying changes
+Exec=sudo /usr/bin/calamares-launch-normal
+TryExec=/usr/bin/calamares-launch-normal
+Icon=system-software-install
+Terminal=false
+Categories=System;

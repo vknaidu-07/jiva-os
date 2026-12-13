@@ -1,0 +1,11 @@
+[Unit]
+Description=Jiva device PIN authentication socket
+
+[Socket]
+ListenSequentialPacket=/run/jiva-pin/verify.sock
+SocketMode=0666
+DirectoryMode=0755
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target
