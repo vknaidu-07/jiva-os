@@ -9,7 +9,7 @@ Jiva is a touch-first Linux desktop built on Kubuntu and KDE Plasma. Tap the liv
 - A configurable dashboard for the clock, weather, tasks, allowed alerts, Gmail, GitHub projects, Google Finance quotes, and music.
 - A categorized app launcher with original app icons, a hidden dock, workspace layouts, and touch and touchpad gestures.
 - Window snap presets, playback visualization, and a lock screen with album artwork and timed lyrics.
-- A branded boot splash and touch sign-in. Installed Jiva supports a Linux password and an optional TPM-backed device PIN.
+- Particle animations at boot and as Plasma starts, plus touch sign-in. Installed Jiva supports a Linux password and an optional TPM-backed device PIN.
 
 ## Get started
 
@@ -24,10 +24,10 @@ This repository contains the Jiva source, desktop assets, and live-image build i
 
 ## Screenshots
 
-[All 24 scenes in one image](screenshots/scenes.png) · [Album artwork and lyrics](screenshots/music-lock-screen.png) · [Lock-screen PIN keypad](screenshots/pin-keypad.png)
+[All 25 scenes in one image](screenshots/scenes.png) · [Session startup](screenshots/session-splash.png) · [Album artwork and lyrics](screenshots/music-lock-screen.png) · [Lock-screen PIN keypad](screenshots/pin-keypad.png)
 
 ## Testing
 
-Jiva 0.20 booted to its live desktop in a UEFI VM. Its installer preserved the four existing partitions and original boot entry on a synthetic Windows-style disk, then booted to the installed sign-in screen with the ISO removed. PIN sign-in and the lock-screen keypad were tested with a software TPM. Physical dual boot and hardware compatibility still need a live USB test.
+Jiva 0.21 showed the new session startup animation in a diskless UEFI VM. The 0.20 installer preserved all four existing partitions and the original boot entry on a synthetic Windows-style disk. The installed system booted with the ISO removed and accepted the Linux password. PIN sign-in and the lock-screen keypad were tested with a software TPM. Physical dual boot and hardware compatibility still need a live USB test.
 
 Michroma and Inter include their [font license notices](plasma/contents/fonts).

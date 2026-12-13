@@ -15,6 +15,7 @@ profile=(
     /usr/lib/jiva/pin
     /usr/share/plasma/plasmoids/local.jiva.desktop
     /usr/share/plasma/plasmoids/local.jiva.dock
+    /usr/share/plasma/look-and-feel/local.jiva.splash
     /usr/share/plasma/shells/local.jiva.shell
     /usr/share/kwin/tabbox/local.jiva.switcher
     /usr/share/kwin/scripts/local.jiva.gestures
@@ -28,6 +29,7 @@ profile=(
     /usr/share/dbus-1/services/org.jiva.GitHubProjects1.service
     /usr/share/dbus-1/services/org.jiva.Gmail1.service
     /etc/xdg/kdeglobals
+    /etc/xdg/ksplashrc
     /etc/xdg/kwinrc
     /etc/xdg/plasmashellrc
     /etc/xdg/plasma-welcomerc
@@ -69,6 +71,7 @@ update-alternatives --root "$target" --set default.plymouth "$theme"
 # Calamares creates the first user after this job and copies the system skeleton.
 install -d -- "$target/etc/skel/.config"
 kwriteconfig6 --file "$target/etc/skel/.config/kdeglobals" --group General --key ColorScheme Jiva
+install -m 0644 "$target/etc/xdg/ksplashrc" "$target/etc/skel/.config/ksplashrc"
 install -d -- "$target/usr/share/sddm/themes/jiva" "$target/etc/sddm.conf.d"
 install -m 0644 -- "${greeter_assets[@]}" "$target/usr/share/sddm/themes/jiva/"
 install -d -m 0755 "$target/etc/systemd/system" "$target/usr/bin"

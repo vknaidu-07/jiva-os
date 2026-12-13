@@ -15,6 +15,14 @@ if [ -f "$appearance" ]; then
     sed -i 's/^ColorScheme=BreezeLight$/ColorScheme=Jiva/' "$appearance"
 fi
 
+# Kubuntu supplies a splash default ahead of /etc/xdg. Apply Jiva's choice
+# to the live account after Casper has prepared its home directory.
+if [ -d "$root/home/kubuntu" ]; then
+    chroot "$root" /usr/bin/install -d -o kubuntu -g kubuntu /home/kubuntu/.config
+    chroot "$root" /usr/bin/install -m 0644 -o kubuntu -g kubuntu \
+        /etc/xdg/ksplashrc /home/kubuntu/.config/ksplashrc
+fi
+
 # Keep the installer behind its dedicated boot entry and launch action.
 for name in calamares-launch-oem.desktop calamares.desktop kubuntu-calamares.desktop; do
     launcher="$root/usr/share/applications/$name"

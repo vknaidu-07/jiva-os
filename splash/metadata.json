@@ -1,0 +1,9 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Id": "local.jiva.splash",
+        "Name": "Jiva",
+        "Description": "Jiva’s Plasma session splash",
+        "Icon": "preferences-desktop-launch-feedback"
+    }
+}

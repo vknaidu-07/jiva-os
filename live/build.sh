@@ -52,6 +52,7 @@ for component in Design.js JivaButton.qml KdeMedia.qml ParticleField.js Sculptur
     cp "$source/plasma/contents/ui/$component" "$shell/contents/shared/"
 done
 cp -a "$source/plasma/contents/fonts" "$shell/contents/fonts"
+bash "$source/linux/stage-session-splash.sh" "$share/plasma/look-and-feel/local.jiva.splash"
 cp "$source/linux/Jiva.colors" "$share/color-schemes/Jiva.colors"
 cp "$source/linux/Jiva.colors" "$config/kdeglobals"
 
@@ -85,6 +86,7 @@ printf '%s\n' '[D-BUS Service]' 'Name=org.jiva.Gmail1' \
     > "$share/dbus-1/services/org.jiva.Gmail1.service"
 
 kwriteconfig6 --file "$config/kdeglobals" --group General --key ColorScheme Jiva
+kwriteconfig6 --file "$config/ksplashrc" --group KSplash --key Theme local.jiva.splash
 kwriteconfig6 --file "$config/plasmashellrc" --group Shell --key ShellPackage local.jiva.shell
 kwriteconfig6 --file "$config/kwinrc" --group TabBox --key LayoutName local.jiva.switcher
 kwriteconfig6 --file "$config/kwinrc" --group Plugins --key overviewEnabled true
@@ -94,7 +96,7 @@ kwriteconfig6 --file "$config/kwinrc" --group Effect-overview --key TouchBorderA
 welcome_version=$(dpkg-query -W -f='${Version}' plasma-welcome)
 welcome_version=${welcome_version##*:}
 kwriteconfig6 --file "$config/plasma-welcomerc" --group General --key LastSeenVersion "${welcome_version%-*}"
-printf '%s\n' 'Jiva Live 0.20 / Kubuntu 26.04.1 LTS' > "$layer/etc/jiva-live-release"
+printf '%s\n' 'Jiva Live 0.21 / Kubuntu 26.04.1 LTS' > "$layer/etc/jiva-live-release"
 find "$layer" -type d -exec chmod 0755 {} +
 find "$layer" -type f -exec chmod 0644 {} +
 install -D -m 0755 "$source/live/jiva-import-lock-lyrics" "$layer/usr/bin/jiva-import-lock-lyrics"
@@ -134,13 +136,13 @@ loadfont unicode
 set menu_color_normal=light-gray/black
 set menu_color_highlight=white/red
 
-menuentry 'Try Jiva Live 0.20' {
+menuentry 'Try Jiva Live 0.21' {
     set gfxpayload=keep
     linux /casper/vmlinuz --- quiet splash
     initrd /casper/initrd
 }
 
-menuentry 'Try Jiva Live 0.20 (safe graphics)' {
+menuentry 'Try Jiva Live 0.21 (safe graphics)' {
     set gfxpayload=keep
     linux /casper/vmlinuz nomodeset --- quiet
     initrd /casper/initrd
@@ -163,7 +165,7 @@ awk '$2 != "./casper/initrd" && $2 != "./boot/grub/grub.cfg"' /cdrom/md5sum.txt 
 printf '%s  ./casper/initrd\n' "$(md5sum "$build/initrd" | cut -d ' ' -f 1)" >> "$build/md5sum.txt"
 printf '%s  ./boot/grub/grub.cfg\n' "$(md5sum "$build/grub.cfg" | cut -d ' ' -f 1)" >> "$build/md5sum.txt"
 
-xorriso -indev "stdio:$source_device" -outdev "stdio:$output_device" -volid JIVA_LIVE_20 \
+xorriso -indev "stdio:$source_device" -outdev "stdio:$output_device" -volid JIVA_LIVE_21 \
     -overwrite on -map "$build/initrd" /casper/initrd -map "$build/grub.cfg" /boot/grub/grub.cfg \
     -map "$build/md5sum.txt" /md5sum.txt -boot_image any replay -commit -end
 sync

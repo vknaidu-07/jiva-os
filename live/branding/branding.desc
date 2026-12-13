@@ -7,8 +7,8 @@ strings:
     shortProductName: Jiva
     version: '0.20'
     shortVersion: '0.20'
-    versionedName: Jiva 0.20
-    shortVersionedName: Jiva 0.20
+    versionedName: Jiva 0.21
+    shortVersionedName: Jiva 0.21
     bootloaderEntryName: Jiva
 
 images:

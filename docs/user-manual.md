@@ -1,4 +1,4 @@
-# Jiva 0.20 user manual
+# Jiva user manual
 
 Jiva starts with a native Qt Quick desktop for KDE Plasma 6 on Kubuntu 26.04 LTS. Black and ash-grey surfaces frame a touch-responsive grey and red sculpture that sheds particles in a gentle wind.
 
@@ -38,7 +38,7 @@ The lock screen shows the clock and particle wallpaper when idle. While music pl
 
 The x86-64 live build uses Kubuntu 26.04.1 LTS and starts with Jiva’s desktop, dock, window controls, and lock screen configured. The startup splash uses red and ash-gray particles on black. Plymouth provides the native boot messages and password prompt. Press **Esc** on the splash to see startup messages. The **Safe graphics** entry opens Jiva with the text startup screen.
 
-**Try Jiva Live 0.20** starts the live desktop. **Start Jiva installer** adds **Install Jiva** to the app launcher. Calamares shows the disk and partition choices for review. During installation a Jiva job copies the desktop packages, integration services, sign-in theme, and system defaults to the Linux filesystem Calamares has mounted.
+**Try Jiva Live** starts the live desktop. **Start Jiva installer** adds **Install Jiva** to the app launcher. Calamares shows the disk and partition choices for review. During installation a Jiva job copies the desktop packages, integration services, sign-in theme, and system defaults to the Linux filesystem Calamares has mounted.
 
 The installed Jiva sign-in screen uses your Linux username and password. Tap **Keyboard** to enter your password on the display. Jiva keeps the sign-in controls above the keys and clears the password field when it submits. The form fades after SDDM accepts the password. SDDM handles Linux authentication and starts the selected session. [SDDM theme interface](https://github.com/sddm/sddm/wiki/Theming)
 
@@ -53,7 +53,7 @@ sudo -k jiva-device-pin enroll
 
 Choose a PIN of 6 to 12 digits. Restart or sign out for the sign-in screen to load **Use device PIN**. The lock screen shows the same option and provides an on-screen keypad. After five failed PIN attempts, use your Linux password and run enrollment again. Run `jiva-device-pin status` to check enrollment and `sudo -k jiva-device-pin remove` to remove it. A Linux password change requires fresh PIN enrollment. The PIN authenticates to Jiva. Use your wallet password if KDE prompts to open a password-protected wallet. The device setup was tested with a software TPM in an installed VM.
 
-The 0.20 installer was tested on a UEFI virtual disk with a Windows-style GPT layout. It created a separate 512 MiB Jiva EFI partition and a Linux root partition in existing unallocated space. All four original partitions kept their contents, starting sectors, sizes, IDs, and original UEFI boot entry. The installed system booted to sign-in from the virtual disk. The fixture used synthetic EFI and NTFS files. Physical dual boot remains unverified.
+The 0.20 installer was tested on a UEFI virtual disk with a Windows-style GPT layout. It created a separate 512 MiB Jiva EFI partition and a Linux root partition in existing unallocated space. All four original partitions kept their contents, starting sectors, sizes, IDs, and original UEFI boot entry. The installed system booted from the virtual disk, accepted the Linux password, and opened the desktop. The fixture used synthetic EFI and NTFS files. Physical dual boot remains unverified.
 
 ## Try in a Linux test session
 
@@ -64,6 +64,8 @@ bash linux/install-desktop.sh
 ```
 
 In Plasma, open **Desktop and Wallpaper Settings** and choose **Jiva Desktop** under **Layout**. Apply **Jiva** in **System Settings → Colors** for grey-and-red system controls. Move any existing bottom panel to another edge if you want the dock to have the bottom edge to itself. Run the profile scripts from the extracted folder.
+
+To show the Jiva particle animation while Plasma starts after sign-in, select **Jiva** in **System Settings → Splash Screen**. Starting with Jiva 0.21, the live installer selects it by default.
 
 ```sh
 bash linux/add-dock.sh

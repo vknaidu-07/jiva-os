@@ -36,8 +36,13 @@ install_package KWin/WindowSwitcher kwin/tabbox/local.jiva.switcher "$project_di
 install_package KWin/Script kwin/scripts/local.jiva.gestures "$project_dir/gestures"
 install_package KWin/Script kwin/scripts/local.jiva.snap "$project_dir/snap"
 
-lock_stage=$(mktemp -d "${TMPDIR:-/tmp}/jiva-package.XXXXXXXX")
-trap 'rm -rf -- "$lock_stage"' EXIT
+stage=$(mktemp -d "${TMPDIR:-/tmp}/jiva-package.XXXXXXXX")
+trap 'rm -rf -- "$stage"' EXIT
+bash "$project_dir/linux/stage-session-splash.sh" "$stage/local.jiva.splash"
+install_package Plasma/LookAndFeel plasma/look-and-feel/local.jiva.splash "$stage/local.jiva.splash"
+
+lock_stage="$stage/local.jiva.shell"
+mkdir -- "$lock_stage"
 cp -R -- "$project_dir/lock/." "$lock_stage/"
 cp -- "$project_dir/linux/dock-layout.js" "$lock_stage/contents/layout.js"
 mkdir -p -- "$lock_stage/contents/shared" "$lock_stage/contents/fonts"
