@@ -35,6 +35,7 @@ install_package Plasma/Applet plasma/plasmoids/local.jiva.dock "$project_dir/doc
 install_package KWin/WindowSwitcher kwin/tabbox/local.jiva.switcher "$project_dir/switcher"
 install_package KWin/Script kwin/scripts/local.jiva.gestures "$project_dir/gestures"
 install_package KWin/Script kwin/scripts/local.jiva.snap "$project_dir/snap"
+install_package KWin/Script kwin/scripts/local.jiva.edgereveal "$project_dir/edge-reveal"
 
 stage=$(mktemp -d "${TMPDIR:-/tmp}/jiva-package.XXXXXXXX")
 trap 'rm -rf -- "$stage"' EXIT

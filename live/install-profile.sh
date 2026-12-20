@@ -20,6 +20,7 @@ profile=(
     /usr/share/kwin/tabbox/local.jiva.switcher
     /usr/share/kwin/scripts/local.jiva.gestures
     /usr/share/kwin/scripts/local.jiva.snap
+    /usr/share/kwin/scripts/local.jiva.edgereveal
     /usr/share/color-schemes/Jiva.colors
     /usr/share/plymouth/themes/jiva
     /usr/share/dbus-1/services/org.jiva.Audio1.service

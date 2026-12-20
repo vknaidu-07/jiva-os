@@ -24,7 +24,7 @@ Open **Apps** from the revealed desktop or press **Ctrl+Space** while the deskto
 
 Search shows matching apps and local projects alongside the files and settings returned by Plasma Search. File results depend on which locations KDE indexes. Select a result to open it.
 
-The floating dock appears when you push the pointer against the bottom center of the screen. It carries the Jiva launcher, open and pinned apps, and the workspace pager. **Super+Space** opens the centered launcher over the current app. **Super** alone uses Jiva when Jiva is the session’s primary launcher.
+The floating taskbar appears when the pointer approaches the bottom of the screen. The Jiva launcher is on the left, open and pinned apps are in the middle, and **Overview** and **Quick controls** are on the right. A red underline marks the active app, and an ash dot marks other open apps. Click the active app to minimize it. Click a grouped app to choose a window. Right-click or press and hold an app for pinning, reordering, and window actions. **Super+Space** opens the launcher over the current app. **Super** alone uses Jiva when Jiva is the session’s primary launcher.
 
 Hold **Alt** and press **Tab** for live previews of recent windows. Swipe up from the bottom of the touchscreen or swipe up with three fingers on the touchpad to open Overview. Overview shows open windows, lets you switch workspaces, and has a **+** control to add another. Workspace names, counts, and rows are configurable in **System Settings → Virtual Desktops**. KWin also assigns three-finger vertical swipes to row navigation when workspaces have multiple rows. A single row gives Jiva’s Overview gesture the full swipe.
 
@@ -69,11 +69,14 @@ To show the Jiva particle animation while Plasma starts after sign-in, select **
 
 ```sh
 bash linux/add-dock.sh
+bash linux/enable-edge-reveal.sh
 bash linux/enable-window-controls.sh
 bash linux/enable-lock-screen.sh
 ```
 
 Plasma loads the lock screen from its shell package. When you enable Jiva’s lock screen, your current desktop layout initializes the Jiva shell layout on the first switch.
+
+Move the pointer within 72 pixels of the bottom of the primary screen to reveal the Jiva taskbar. It stays open while the pointer is near the bottom and hides shortly after you move away. Press **Meta+Space** to open Jiva Apps directly. To disable proximity reveal, disable **Jiva Taskbar Edge Reveal** in KDE System Settings → Window Management → KWin Scripts.
 
 To revert, use **Desktop and Wallpaper Settings** to choose your previous layout, **Colors** to choose your previous color scheme, and Plasma’s edit mode to remove the Jiva dock. The task switcher, touchscreen edge, and **Jiva Touchpad Gestures** each have controls in KDE System Settings. Run `bash linux/enable-lock-screen.sh --restore` to restore your previous lock screen.
 

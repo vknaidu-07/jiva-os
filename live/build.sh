@@ -45,6 +45,7 @@ cp -a "$source/dock" "$share/plasma/plasmoids/local.jiva.dock"
 cp -a "$source/switcher" "$share/kwin/tabbox/local.jiva.switcher"
 cp -a "$source/gestures" "$share/kwin/scripts/local.jiva.gestures"
 cp -a "$source/snap" "$share/kwin/scripts/local.jiva.snap"
+cp -a "$source/edge-reveal" "$share/kwin/scripts/local.jiva.edgereveal"
 cp -a "$source/lock" "$shell"
 cp "$source/linux/dock-layout.js" "$shell/contents/layout.js"
 mkdir -p "$shell/contents/shared"
@@ -92,6 +93,7 @@ kwriteconfig6 --file "$config/kwinrc" --group TabBox --key LayoutName local.jiva
 kwriteconfig6 --file "$config/kwinrc" --group Plugins --key overviewEnabled true
 kwriteconfig6 --file "$config/kwinrc" --group Plugins --key local.jiva.gesturesEnabled true
 kwriteconfig6 --file "$config/kwinrc" --group Plugins --key local.jiva.snapEnabled true
+kwriteconfig6 --file "$config/kwinrc" --group Plugins --key local.jiva.edgerevealEnabled true
 kwriteconfig6 --file "$config/kwinrc" --group Effect-overview --key TouchBorderActivate 4
 welcome_version=$(dpkg-query -W -f='${Version}' plasma-welcome)
 welcome_version=${welcome_version##*:}

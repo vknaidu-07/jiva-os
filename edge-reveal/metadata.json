@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "local.jiva.edgereveal",
+        "Name": "Jiva Taskbar Edge Reveal",
+        "Description": "Reveal the Jiva taskbar as the pointer approaches the bottom edge",
+        "Icon": "preferences-desktop-panel",
+        "Version": "0.1.0",
+        "EnabledByDefault": false
+    },
+    "X-Plasma-API": "declarativescript"
+}
